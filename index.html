@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let’s Learn Probability! — MPI Matematika Kelas XII</title>
+<style>
+  :root {
+    --bg-main: #f8f9fc;
+    --bg-card: #ffffff;
+    --pastel-lavender: #ede9fe;
+    --pastel-lavender-dark: #7c3aed;
+    --pastel-mint: #d1fae5;
+    --pastel-mint-dark: #059669;
+    --pastel-peach: #ffedd5;
+    --pastel-peach-dark: #ea580c;
+    --pastel-sky: #e0f2fe;
+    --pastel-sky-dark: #0284c7;
+    --pastel-rose: #ffe4e6;
+    --pastel-rose-dark: #e11d48;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-soft: #e2e8f0;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Navigation Bar */
+  .navbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--pastel-lavender-dark);
+    cursor: pointer;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c4b5fd, #a7f3d0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    border: none;
+    background: transparent;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .nav-btn:hover {
+    background: var(--pastel-lavender);
+    color: var(--pastel-lavender-dark);
+  }
+
+  .nav-btn.active {
+    background: var(--pastel-lavender);
+    color: var(--pastel-lavender-dark);
+    box-shadow: inset 0 0 0 1.5px #c4b5fd;
+  }
+
+  .student-badge {
+    background: var(--pastel-sky);
+    color: var(--pastel-sky-dark);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 4rem;
+    flex: 1;
+  }
+
+  .page {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Common Components */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hero-card {
+    background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 50%, #d1fae5 100%);
+    border: 1px solid #ddd6fe;
+    border-radius: 26px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+  }
+
+  .badge-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.85);
+    color: var(--pastel-lavender-dark);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+    border: 1px solid #ddd6fe;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #1e1b4b;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: #475569;
+    max-width: 650px;
+    margin: 0 auto 1.75rem;
+    font-weight: 500;
+  }
+
+  .identity-box {
+    max-width: 520px;
+    margin: 0 auto 1.5rem;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid #cbd5e1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    text-align: left;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  .input-group input, .input-group select, textarea {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid #cbd5e1;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+
+  .input-group input:focus, .input-group select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--pastel-lavender-dark);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--pastel-lavender-dark);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
+  }
+
+  .btn-primary:hover {
+    background: #6d28d9;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: #fff;
+    color: var(--text-main);
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .btn-secondary:hover {
+    background: #f1f5f9;
+  }
+
+  .btn-mint {
+    background: var(--pastel-mint-dark);
+    color: #fff;
+  }
+
+  .btn-mint:hover {
+    background: #047857;
+  }
+
+  .btn-sky {
+    background: var(--pastel-sky-dark);
+    color: #fff;
+  }
+
+  .btn-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Quick Access Grid on Home */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .info-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-soft);
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .info-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 0.9rem;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    border-radius: 22px;
+    max-width: 560px;
+    width: 100%;
+    padding: 1.75rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: fadeIn 0.25s ease;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  /* Chapter Tabs & Content */
+  .chapter-pills {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .chap-pill {
+    white-space: nowrap;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-soft);
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .chap-pill.active {
+    background: var(--pastel-lavender-dark);
+    color: #fff;
+    border-color: var(--pastel-lavender-dark);
+  }
+
+  .chap-pill.done {
+    border-color: var(--pastel-mint-dark);
+    background: var(--pastel-mint);
+    color: var(--pastel-mint-dark);
+  }
+
+  .chap-pill.done.active {
+    background: var(--pastel-mint-dark);
+    color: #fff;
+  }
+
+  .formula-box {
+    background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+    border-left: 5px solid var(--pastel-lavender-dark);
+    padding: 1.15rem 1.35rem;
+    border-radius: var(--radius-md);
+    margin: 1rem 0;
+    font-size: 1.05rem;
+  }
+
+  .formula-math {
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #312e81;
+    background: #fff;
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid #ddd6fe;
+    margin: 0.35rem 0;
+  }
+
+  .example-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .step-item {
+    background: #fff;
+    border-left: 4px solid var(--pastel-mint-dark);
+    padding: 0.75rem 1rem;
+    border-radius: 0 10px 10px 0;
+    margin-top: 0.65rem;
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn 0.3s ease;
+  }
+
+  .interactive-widget {
+    background: #fffbeb;
+    border: 1.5px dashed #f59e0b;
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+    margin: 1.25rem 0;
+  }
+
+  /* Simulation Styles */
+  .sim-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  .dice-stage {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+
+  .die-visual {
+    width: 84px;
+    height: 84px;
+    background: #fff;
+    border-radius: 18px;
+    border: 2.5px solid #cbd5e1;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--pastel-lavender-dark);
+    transition: transform 0.3s ease;
+  }
+
+  .coin-visual {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fde68a, #f59e0b);
+    border: 4px solid #fff;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #78350f;
+  }
+
+  .ball-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    padding: 1rem;
+    background: #f1f5f9;
+    border-radius: var(--radius-md);
+    min-height: 76px;
+    margin: 1rem 0;
+  }
+
+  .ball {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.2), 0 3px 6px rgba(0,0,0,0.1);
+  }
+
+  .ball.red { background: #ef4444; }
+  .ball.blue { background: #3b82f6; }
+  .ball.green { background: #10b981; }
+
+  /* Quiz / Latihan Styles */
+  .quiz-card {
+    background: #fff;
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: var(--radius-sm);
+    margin-top: 0.5rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .option-label:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  .option-label.correct-opt {
+    background: var(--pastel-mint);
+    border-color: var(--pastel-mint-dark);
+    color: #065f46;
+    font-weight: 600;
+  }
+
+  .option-label.wrong-opt {
+    background: var(--pastel-rose);
+    border-color: var(--pastel-rose-dark);
+    color: #9f1239;
+  }
+
+  .feedback-box {
+    margin-top: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.ok {
+    background: var(--pastel-mint);
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+  }
+
+  .feedback-box.no {
+    background: var(--pastel-rose);
+    color: #9f1239;
+    border: 1px solid #fda4af;
+  }
+
+  /* Matching Table */
+  .match-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.85rem;
+    background: #f8fafc;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.65rem;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Result & Progress Bars */
+  .progress-track {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pastel-lavender-dark), var(--pastel-mint-dark));
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+
+  .stat-box {
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .page-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-soft);
+    gap: 1rem;
+  }
+
+  @media (max-width: 680px) {
+    .identity-box {
+      grid-template-columns: 1fr;
+    }
+    .match-row {
+      grid-template-columns: 1fr;
+    }
+    .navbar {
+      padding: 0.65rem 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="brand" onclick="navigateTo('home')">
+    <div class="brand-icon">🎲</div>
+    <span>Let’s Learn Probability!</span>
+  </div>
+
+  <nav class="nav-links" id="mainNav">
+    <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">🏠 Beranda</button>
+    <button class="nav-btn" data-page="tujuan" onclick="navigateTo('tujuan')">🎯 Tujuan</button>
+    <button class="nav-btn" data-page="materi" onclick="navigateTo('materi')">📚 Materi (8 Bab)</button>
+    <button class="nav-btn" data-page="simulasi" onclick="navigateTo('simulasi')">🧪 Simulasi</button>
+    <button class="nav-btn" data-page="latihan" onclick="navigateTo('latihan')">✍️ Latihan</button>
+    <button class="nav-btn" data-page="hasil" onclick="navigateTo('hasil')">📊 Hasil</button>
+    <button class="nav-btn" data-page="refleksi" onclick="navigateTo('refleksi')">💭 Refleksi</button>
+  </nav>
+
+  <div class="student-badge" id="navStudentBadge">
+    👤 <span id="displayStudentName">Siswa Kelas XII</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 1. HALAMAN PEMBUKA ==================== -->
+  <section id="page-home" class="page active">
+    <div class="hero-card">
+      <span class="badge-pill">✨ Matematika Wajib / Lanjut — Kelas XII SMA</span>
+      <h1 class="hero-title">Let’s Learn Probability!</h1>
+      <p class="hero-subtitle">
+        Media Pembelajaran Interaktif Matematika Kelas XII. Pelajari konsep peluang secara bertahap, visual, dan menyenangkan dari ruang sampel hingga kejadian bersyarat.
+      </p>
+
+      <div class="identity-box">
+        <div class="input-group">
+          <label for="inputNama">Nama Lengkap Siswa</label>
+          <input type="text" id="inputNama" placeholder="Masukkan namamu..." oninput="syncStudentInfo()">
+        </div>
+        <div class="input-group">
+          <label for="inputKelas">Kelas</label>
+          <input type="text" id="inputKelas" placeholder="Contoh: XII IPA 1" oninput="syncStudentInfo()">
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startLearning()">🚀 Mulai Pembelajaran</button>
+        <button class="btn btn-secondary" onclick="navigateTo('simulasi')">🧪 Coba Simulasi</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="info-card" onclick="navigateTo('tujuan')" style="border-top: 4px solid var(--pastel-lavender-dark);">
+        <div class="info-icon" style="background: var(--pastel-lavender); color: var(--pastel-lavender-dark);">🎯</div>
+        <h3>Tujuan Pembelajaran</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.35rem;">
+          Lihat capaian kompetensi yang akan kamu kuasai mulai dari ruang sampel, kaidah pencacahan, hingga peluang kejadian bersyarat.
+        </p>
+      </div>
+
+      <div class="info-card" onclick="openModal('modalPetunjuk')" style="border-top: 4px solid var(--pastel-mint-dark);">
+        <div class="info-icon" style="background: var(--pastel-mint); color: var(--pastel-mint-dark);">🧭</div>
+        <h3>Petunjuk Penggunaan</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.35rem;">
+          Panduan langkah demi langkah menggunakan fitur materi 8 bab, simulasi interaktif, latihan otomatis, dan laporan hasil.
+        </p>
+      </div>
+
+      <div class="info-card" onclick="openModal('modalProfil')" style="border-top: 4px solid var(--pastel-sky-dark);">
+        <div class="info-icon" style="background: var(--pastel-sky); color: var(--pastel-sky-dark);">👩‍🏫</div>
+        <h3>Profil Pengembang</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.35rem;">
+          Informasi penyusun media pembelajaran interaktif matematika SMA Kelas XII beserta referensi kurikulum.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <h3>🗺️ Peta Konsep & Progress Belajar</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Klik bab mana saja untuk langsung mempelajari materinya.</p>
+        </div>
+        <span id="homeProgressText" style="font-weight:800; color:var(--pastel-lavender-dark);">Progress: 0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="homeProgressBar"></div>
+      </div>
+      <div class="grid-2" id="chapterOverviewGrid" style="margin-top:1rem;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. HALAMAN TUJUAN PEMBELAJARAN ==================== -->
+  <section id="page-tujuan" class="page">
+    <div class="card" style="background: linear-gradient(135deg, #f5f3ff, #ffffff);">
+      <span class="badge-pill">🎯 Capaian Pembelajaran</span>
+      <h2>Tujuan Pembelajaran Materi Peluang Kelas XII</h2>
+      <p style="color: var(--text-muted); margin-top: 0.4rem;">
+        Setelah mengikuti seluruh rangkaian kegiatan pada media pembelajaran interaktif ini, peserta didik diharapkan mampu:
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="border-left: 5px solid #8b5cf6;">
+        <h4>1. Ruang Sampel & Titik Sampel</h4>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.35rem;">
+          Menentukan ruang sampel (S), titik sampel, dan banyaknya anggota ruang sampel n(S) dari berbagai percobaan acak (pelemparan koin, dadu, pengambilan kartu, maupun kombinasi percobaan).
+        </p>
+      </div>
+      <div class="card" style="border-left: 5px solid #10b981;">
+        <h4>2. Peluang Suatu Kejadian & Komplemen</h4>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.35rem;">
+          Menghitung nilai peluang suatu kejadian P(A) pada kisaran 0 &le; P(A) &le; 1 serta menentukan peluang komplemen kejadian P(A<sup>c</sup>) = 1 &minus; P(A).
+        </p>
+      </div>
+      <div class="card" style="border-left: 5px solid #f59e0b;">
+        <h4>3. Frekuensi Harapan</h4>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.35rem;">
+          Menentukan harapan banyaknya kemunculan suatu kejadian F<sub>h</sub>(A) = n &times; P(A) dalam percobaan yang dilakukan berulang kali sebanyak n kali.
+        </p>
+      </div>
+      <div class="card" style="border-left: 5px solid #0ea5e9;">
+        <h4>4. Notasi Faktorial & Permutasi</h4>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.35rem;">
+          Memahami konsep faktorial (n!) dan menerapkan aturan permutasi (unsur berbeda, unsur yang sama, dan permutasi siklis) untuk menyelesaikan masalah susunan yang memperhatikan urutan.
+        </p>
+      </div>
+      <div class="card" style="border-left: 5px solid #ec4899;">
+        <h4>5. Kombinasi</h4>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.35rem;">
+          Membedakan permutasi dan kombinasi, serta menghitung banyaknya cara pemilihan objek tanpa memperhatikan urutan untuk menentukan peluang kejadian.
+        </p>
+      </div>
+      <div class="card" style="border-left: 5px solid #6366f1;">
+        <h4>6. Kejadian Saling Lepas & Tidak Saling Lepas</h4>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.35rem;">
+          Menganalisis gabungan dua kejadian (A &cup; B) baik yang tidak memiliki irisan (saling lepas) maupun yang memiliki irisan (tidak saling lepas).
+        </p>
+      </div>
+      <div class="card" style="border-left: 5px solid #14b8a6;">
+        <h4>7. Kejadian Saling Bebas</h4>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.35rem;">
+          Menentukan peluang dua kejadian saling bebas P(A &cap; B) = P(A) &times; P(B) di mana kemunculan kejadian pertama tidak memengaruhi kejadian kedua.
+        </p>
+      </div>
+      <div class="card" style="border-left: 5px solid #f97316;">
+        <h4>8. Kejadian Bersyarat</h4>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-top:0.35rem;">
+          Menghitung peluang terjadinya suatu kejadian A dengan syarat kejadian B telah terjadi lebih dahulu menggunakan rumus P(A|B) = P(A &cap; B) / P(B).
+        </p>
+      </div>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn btn-secondary" onclick="navigateTo('home')">⬅️ Kembali ke Beranda</button>
+      <button class="btn btn-primary" onclick="navigateTo('materi')">Lanjut ke Materi (Bab 1) ➡️</button>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HALAMAN MATERI (8 BAB) ==================== -->
+  <section id="page-materi" class="page">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+      <div>
+        <h2>📚 Materi Pembelajaran (8 Bab)</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Pelajari setiap bab, coba ilustrasi interaktifnya, dan buka pembahasan bertahap.</p>
+      </div>
+      <span class="badge-pill" id="materiCounterBadge">Bab 1 dari 8</span>
+    </div>
+
+    <div class="chapter-pills" id="chapterTabs"></div>
+
+    <div id="chapterContentArea"></div>
+
+    <div class="page-footer-nav">
+      <button class="btn btn-secondary" id="btnPrevChap" onclick="changeChapter(-1)">⬅️ Bab Sebelumnya</button>
+      <button class="btn btn-mint" onclick="markCurrentChapterDone()">✅ Tandai Bab Ini Selesai</button>
+      <button class="btn btn-primary" id="btnNextChap" onclick="changeChapter(1)">Bab Selanjutnya ➡️</button>
+    </div>
+  </section>
+
+  <!-- ==================== 4. HALAMAN SIMULASI ==================== -->
+  <section id="page-simulasi" class="page">
+    <div class="card" style="background: linear-gradient(135deg, #ecfdf5, #eff6ff);">
+      <span class="badge-pill">🧪 Laboratorium Virtual Peluang</span>
+      <h2>Simulasi Interaktif & Kalkulator Kombinatorika</h2>
+      <p style="color:var(--text-muted);">Eksplorasi percobaan acak secara langsung dan hitung faktorial, permutasi, serta kombinasi secara otomatis.</p>
+    </div>
+
+    <div class="sim-tabs">
+      <button class="chap-pill active" onclick="switchSim('dadu', this)">🎲 Pelemparan Dadu</button>
+      <button class="chap-pill" onclick="switchSim('koin', this)">🪙 Pelemparan Koin</button>
+      <button class="chap-pill" onclick="switchSim('bola', this)">🎱 Pengambilan Bola</button>
+      <button class="chap-pill" onclick="switchSim('faktorial', this)">❗ Kalkulator Faktorial</button>
+      <button class="chap-pill" onclick="switchSim('permutasi', this)">🔢 Kalkulator Permutasi</button>
+      <button class="chap-pill" onclick="switchSim('kombinasi', this)">🤝 Kalkulator Kombinasi</button>
+    </div>
+
+    <!-- SIM 1: DADU -->
+    <div id="sim-dadu" class="card sim-panel">
+      <h3>🎲 Simulasi Pelemparan Dadu</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">Pilih jumlah dadu dan lakukan pelemparan untuk melihat perbandingan peluang empiris vs teoretis.</p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem; align-items:center;">
+        <select id="diceCount" style="padding:0.6rem; border-radius:10px; border:1.5px solid #cbd5e1; font-weight:600;">
+          <option value="1">1 Dadu (n(S) = 6)</option>
+          <option value="2">2 Dadu (n(S) = 36)</option>
+        </select>
+        <button class="btn btn-primary" onclick="rollDiceSim(1)">Lempar 1x</button>
+        <button class="btn btn-sky" onclick="rollDiceSim(20)">Lempar 20x</button>
+        <button class="btn btn-secondary" onclick="resetDiceSim()">Reset</button>
+      </div>
+
+      <div class="dice-stage" id="diceVisualStage">
+        <div class="die-visual">?</div>
+      </div>
+
+      <div id="diceStatsOutput" style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
+        Klik tombol lempar dadu untuk memulai simulasi.
+      </div>
+    </div>
+
+    <!-- SIM 2: KOIN -->
+    <div id="sim-koin" class="card sim-panel" style="display:none;">
+      <h3>🪙 Simulasi Pelemparan Koin</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">Amati kemunculan sisi Angka (A) dan Gambar (G) pada pelemparan 1, 2, atau 3 koin sekaligus.</p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem; align-items:center;">
+        <select id="coinCount" style="padding:0.6rem; border-radius:10px; border:1.5px solid #cbd5e1; font-weight:600;">
+          <option value="1">1 Koin (n(S) = 2)</option>
+          <option value="2">2 Koin (n(S) = 4)</option>
+          <option value="3">3 Koin (n(S) = 8)</option>
+        </select>
+        <button class="btn btn-primary" onclick="flipCoinSim(1)">Lempar 1x</button>
+        <button class="btn btn-sky" onclick="flipCoinSim(25)">Lempar 25x</button>
+        <button class="btn btn-secondary" onclick="resetCoinSim()">Reset</button>
+      </div>
+
+      <div class="dice-stage" id="coinVisualStage">
+        <div class="coin-visual">A / G</div>
+      </div>
+
+      <div id="coinStatsOutput" style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
+        Klik tombol lempar koin untuk melihat ruang sampel dan frekuensi empiris.
+      </div>
+    </div>
+
+    <!-- SIM 3: BOLA -->
+    <div id="sim-bola" class="card sim-panel" style="display:none;">
+      <h3>🎱 Simulasi Pengambilan Bola dari Kotak</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">Atur komposisi bola merah, biru, dan hijau, lalu simulasikan pengambilan dengan atau tanpa pengembalian.</p>
+      <div class="grid-3" style="margin-top:1rem;">
+        <div class="input-group">
+          <label>Bola Merah</label>
+          <input type="number" id="ballRed" value="4" min="0" max="10" onchange="renderBallBox()">
+        </div>
+        <div class="input-group">
+          <label>Bola Biru</label>
+          <input type="number" id="ballBlue" value="3" min="0" max="10" onchange="renderBallBox()">
+        </div>
+        <div class="input-group">
+          <label>Bola Hijau</label>
+          <input type="number" id="ballGreen" value="3" min="0" max="10" onchange="renderBallBox()">
+        </div>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.75rem; align-items:center;">
+        <select id="ballMode" style="padding:0.6rem; border-radius:10px; border:1.5px solid #cbd5e1; font-weight:600;">
+          <option value="with">Dengan Pengembalian (Saling Bebas)</option>
+          <option value="without">Tanpa Pengembalian (Bersyarat)</option>
+        </select>
+        <button class="btn btn-primary" onclick="drawBallSim()">Ambil 1 Bola</button>
+        <button class="btn btn-secondary" onclick="resetBallBox()">Isi Ulang Kotak</button>
+      </div>
+      <div class="ball-container" id="ballBoxVisual"></div>
+      <div id="ballSimOutput" style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
+        Siap mengambil bola dari kotak.
+      </div>
+    </div>
+
+    <!-- SIM 4: FAKTORIAL -->
+    <div id="sim-faktorial" class="card sim-panel" style="display:none;">
+      <h3>❗ Kalkulator Faktorial (n!)</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">Hitung nilai n! = n &times; (n &minus; 1) &times; ... &times; 2 &times; 1 beserta penjabarannya (0! = 1).</p>
+      <div style="display:flex; gap:0.75rem; align-items:flex-end; margin-top:1rem; flex-wrap:wrap;">
+        <div class="input-group" style="max-width:200px;">
+          <label>Masukkan nilai n (0 - 15)</label>
+          <input type="number" id="factN" value="5" min="0" max="15">
+        </div>
+        <button class="btn btn-primary" onclick="calcFactorialSim()">Hitung n!</button>
+      </div>
+      <div id="factOutput" class="formula-box" style="margin-top:1rem;"></div>
+    </div>
+
+    <!-- SIM 5: PERMUTASI -->
+    <div id="sim-permutasi" class="card sim-panel" style="display:none;">
+      <h3>🔢 Kalkulator Permutasi P(n, r)</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">Digunakan saat <strong>urutan diperhatikan</strong>: P(n, r) = n! / (n &minus; r)!</p>
+      <div style="display:flex; gap:0.75rem; align-items:flex-end; margin-top:1rem; flex-wrap:wrap;">
+        <div class="input-group" style="max-width:160px;">
+          <label>Total Unsur (n)</label>
+          <input type="number" id="permN" value="6" min="1" max="15">
+        </div>
+        <div class="input-group" style="max-width:160px;">
+          <label>Unsur Dipilih (r)</label>
+          <input type="number" id="permR" value="3" min="0" max="15">
+        </div>
+        <button class="btn btn-primary" onclick="calcPermSim()">Hitung P(n, r)</button>
+      </div>
+      <div id="permOutput" class="formula-box" style="margin-top:1rem;"></div>
+    </div>
+
+    <!-- SIM 6: KOMBINASI -->
+    <div id="sim-kombinasi" class="card sim-panel" style="display:none;">
+      <h3>🤝 Kalkulator Kombinasi C(n, r)</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">Digunakan saat <strong>urutan tidak diperhatikan</strong>: C(n, r) = n! / [r! &times; (n &minus; r)!]</p>
+      <div style="display:flex; gap:0.75rem; align-items:flex-end; margin-top:1rem; flex-wrap:wrap;">
+        <div class="input-group" style="max-width:160px;">
+          <label>Total Unsur (n)</label>
+          <input type="number" id="combN" value="6" min="1" max="15">
+        </div>
+        <div class="input-group" style="max-width:160px;">
+          <label>Unsur Dipilih (r)</label>
+          <input type="number" id="combR" value="3" min="0" max="15">
+        </div>
+        <button class="btn btn-primary" onclick="calcCombSim()">Hitung C(n, r)</button>
+      </div>
+      <div id="combOutput" class="formula-box" style="margin-top:1rem;"></div>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn btn-secondary" onclick="navigateTo('materi')">⬅️ Kembali ke Materi</button>
+      <button class="btn btn-primary" onclick="navigateTo('latihan')">Lanjut ke Latihan Soal ➡️</button>
+    </div>
+  </section>
+
+  <!-- ==================== 5. HALAMAN LATIHAN ==================== -->
+  <section id="page-latihan" class="page">
+    <div class="card" style="background: linear-gradient(135deg, #fff7ed, #f5f3ff);">
+      <span class="badge-pill">✍️ Evaluasi & Latihan Mandiri</span>
+      <h2>Latihan Soal Materi Peluang Kelas XII</h2>
+      <p style="color:var(--text-muted);">
+        Kerjakan soal Pilihan Ganda, Penjodohan, dan Uraian di bawah ini. Sistem akan memeriksa jawabanmu secara otomatis dan menyimpan skor ke halaman Hasil.
+      </p>
+    </div>
+
+    <!-- BAGIAN A: PILIHAN GANDA -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <h3>Bagian A. Soal Pilihan Ganda (10 Soal)</h3>
+        <span class="badge-pill" id="pgScoreBadge">Skor PG: Belum diperiksa</span>
+      </div>
+      <div id="pgContainer"></div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="gradePG()">✅ Periksa Jawaban Pilihan Ganda</button>
+        <button class="btn btn-secondary" onclick="resetPG()">🔄 Ulangi Pilihan Ganda</button>
+      </div>
+    </div>
+
+    <!-- BAGIAN B: PENJODOHAN -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <h3>Bagian B. Soal Penjodohan (5 Pasang)</h3>
+        <span class="badge-pill" id="matchScoreBadge">Skor Penjodohan: Belum diperiksa</span>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
+        Pasangkan pernyataan/kasus peluang di kolom kiri dengan konsep atau nilai yang tepat di kolom kanan.
+      </p>
+      <div id="matchingContainer"></div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+        <button class="btn btn-mint" onclick="gradeMatching()">✅ Periksa Jawaban Penjodohan</button>
+        <button class="btn btn-secondary" onclick="resetMatching()">🔄 Reset Penjodohan</button>
+      </div>
+    </div>
+
+    <!-- BAGIAN C: URAIAN -->
+    <div class="card">
+      <h3>Bagian C. Soal Uraian & Pemecahan Masalah (3 Soal)</h3>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">
+        Tuliskan langkah penyelesaianmu pada kolom yang tersedia, lalu klik tombol <strong>Tampilkan Pembahasan</strong> untuk mencocokkan jawabanmu.
+      </p>
+      <div id="essayContainer"></div>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn btn-secondary" onclick="navigateTo('simulasi')">⬅️ Kembali ke Simulasi</button>
+      <button class="btn btn-primary" onclick="navigateTo('hasil')">Lihat Hasil Belajar ➡️</button>
+    </div>
+  </section>
+
+  <!-- ==================== 6. HALAMAN HASIL ==================== -->
+  <section id="page-hasil" class="page">
+    <div class="card" style="background: linear-gradient(135deg, #f3e8ff, #d1fae5);">
+      <span class="badge-pill">📊 Laporan Capaian Belajar</span>
+      <h2 id="resultStudentTitle">Hasil Belajar — Siswa Kelas XII</h2>
+      <p id="resultStudentClass" style="color:var(--text-muted); font-weight:600;">Kelas: -</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box" style="background: var(--pastel-lavender); color: #3b0764;">
+        <div style="font-size:0.85rem; font-weight:700;">SKOR PILIHAN GANDA</div>
+        <div class="stat-num" id="resPgScore">0</div>
+        <div style="font-size:0.82rem;" id="resPgDetail">0 / 10 Benar</div>
+      </div>
+
+      <div class="stat-box" style="background: var(--pastel-mint); color: #064e3b;">
+        <div style="font-size:0.85rem; font-weight:700;">SKOR PENJODOHAN</div>
+        <div class="stat-num" id="resMatchScore">0</div>
+        <div style="font-size:0.82rem;" id="resMatchDetail">0 / 5 Benar</div>
+      </div>
+
+      <div class="stat-box" style="background: var(--pastel-sky); color: #0c4a6e;">
+        <div style="font-size:0.85rem; font-weight:700;">NILAI GABUNGAN</div>
+        <div class="stat-num" id="resTotalScore">0</div>
+        <div style="font-size:0.82rem;" id="resCorrectWrong">Benar: 0 | Salah: 0</div>
+      </div>
+
+      <div class="stat-box" style="background: var(--pastel-peach); color: #7c2d12;">
+        <div style="font-size:0.85rem; font-weight:700;">PROGRESS BELAJAR</div>
+        <div class="stat-num" id="resProgressPct">0%</div>
+        <div style="font-size:0.82rem;" id="resChapDetail">0 / 8 Bab Selesai</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📈 Ringkasan Progress Aktivitas</h3>
+      <div class="progress-track">
+        <div class="progress-fill" id="resProgressBar"></div>
+      </div>
+      <div id="motivationBox" style="padding:1.25rem; border-radius:14px; background:#f8fafc; border-left:5px solid var(--pastel-lavender-dark); margin-top:1rem;">
+        <h4 style="margin-bottom:0.35rem;">💬 Pesan Motivasi Belajar</h4>
+        <p id="motivationText" style="color:var(--text-main);">
+          Ayo mulai pelajari materi dan kerjakan latihan soal untuk melihat analisis hasil belajarmu!
+        </p>
+      </div>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn btn-secondary" onclick="navigateTo('latihan')">⬅️ Kembali ke Latihan</button>
+      <button class="btn btn-primary" onclick="navigateTo('refleksi')">Lanjut ke Refleksi Diri ➡️</button>
+    </div>
+  </section>
+
+  <!-- ==================== 7. HALAMAN REFLEKSI ==================== -->
+  <section id="page-refleksi" class="page">
+    <div class="card" style="background: linear-gradient(135deg, #ffe4e6, #f5f3ff);">
+      <span class="badge-pill">💭 Refleksi & Evaluasi Diri</span>
+      <h2>Refleksi Pembelajaran Materi Peluang</h2>
+      <p style="color:var(--text-muted);">
+        Luangkan waktu sejenak untuk menilai pemahamanmu terhadap setiap subbab dan menuliskan refleksi belajarmu hari ini.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>1. Ceklis Pemahaman Diri (Self-Assessment)</h3>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Pilih tingkat penguasaanmu pada masing-masing topik:</p>
+      <div id="selfCheckList"></div>
+    </div>
+
+    <div class="card">
+      <h3>2. Pertanyaan Refleksi Pembelajaran</h3>
+      <div class="input-group" style="margin-bottom:1rem;">
+        <label>1. Konsep atau bab mana yang menurutmu paling mudah dipahami? Mengapa?</label>
+        <textarea id="refQ1" rows="2" placeholder="Tuliskan jawabanmu di sini..." oninput="saveReflection()"></textarea>
+      </div>
+      <div class="input-group" style="margin-bottom:1rem;">
+        <label>2. Bagian mana yang masih terasa menantang (misalnya membedakan permutasi & kombinasi, atau kejadian bersyarat)?</label>
+        <textarea id="refQ2" rows="2" placeholder="Tuliskan bagian yang masih perlu dilatih..." oninput="saveReflection()"></textarea>
+      </div>
+      <div class="input-group" style="margin-bottom:1rem;">
+        <label>3. Bagaimana manfaat konsep peluang yang kamu rasakan dalam kehidupan sehari-hari atau pengambilan keputusan?</label>
+        <textarea id="refQ3" rows="2" placeholder="Contoh: memperkirakan peluang menang undian, cuaca, atau strategi permainan..." oninput="saveReflection()"></textarea>
+      </div>
+      <button class="btn btn-mint" onclick="submitReflection()">💾 Simpan Refleksi Pembelajaran</button>
+      <div id="reflectionFeedback" class="feedback-box ok" style="margin-top:1rem;"></div>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn btn-secondary" onclick="navigateTo('hasil')">⬅️ Kembali ke Hasil</button>
+      <button class="btn btn-primary" onclick="navigateTo('home')">🏠 Kembali ke Halaman Pembuka</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL PETUNJUK -->
+<div class="modal-overlay" id="modalPetunjuk" onclick="closeModalOnBg(event, 'modalPetunjuk')">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h3>🧭 Petunjuk Penggunaan MPI</h3>
+      <button class="btn btn-sm btn-secondary" onclick="closeModal('modalPetunjuk')">✕</button>
+    </div>
+    <ol style="padding-left:1.25rem; display:flex; flex-direction:column; gap:0.65rem; color:var(--text-main);">
+      <li><strong>Isi Identitas:</strong> Masukkan Nama dan Kelas pada halaman pembuka agar tercatat di laporan hasil belajar.</li>
+      <li><strong>Pahami Tujuan:</strong> Baca halaman <em>Tujuan Pembelajaran</em> untuk mengetahui indikator kompetensi yang harus dicapai.</li>
+      <li><strong>Pelajari 8 Bab Materi:</strong> Buka menu <em>Materi (8 Bab)</em>, pelajari konsep, rumus, dan klik tombol <em>Tampilkan Langkah Berikutnya</em> pada contoh soal serta coba ilustrasi interaktifnya.</li>
+      <li><strong>Eksplorasi Simulasi:</strong> Gunakan menu <em>Simulasi</em> untuk melakukan percobaan dadu, koin, bola, serta menghitung faktorial, permutasi, dan kombinasi.</li>
+      <li><strong>Kerjakan Latihan:</strong> Jawab soal Pilihan Ganda, Penjodohan, dan Uraian pada menu <em>Latihan</em> untuk mendapatkan penilaian otomatis dan pembahasan lengkap.</li>
+      <li><strong>Cek Hasil & Refleksi:</strong> Lihat rangkuman skor pada menu <em>Hasil</em> dan isi evaluasi diri pada menu <em>Refleksi</em>.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- MODAL PROFIL PENGEMBANG -->
+<div class="modal-overlay" id="modalProfil" onclick="closeModalOnBg(event, 'modalProfil')">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h3>👩‍🏫 Profil Pengembang & Informasi Media</h3>
+      <button class="btn btn-sm btn-secondary" onclick="closeModal('modalProfil')">✕</button>
+    </div>
+    <div style="background:var(--pastel-lavender); padding:1rem; border-radius:14px; margin-bottom:1rem;">
+      <p><strong>Judul Media:</strong> Let’s Learn Probability! — MPI Matematika Kelas XII</p>
+      <p><strong>Mata Pelajaran:</strong> Matematika (Kurikulum Merdeka / K-13 Kelas XII SMA)</p>
+      <p><strong>Topik Utama:</strong> Kaidah Pencacahan, Permutasi, Kombinasi, Peluang Kejadian Tunggal & Majemuk</p>
+    </div>
+    <p style="font-size:0.92rem; color:var(--text-muted);">
+      Media pembelajaran ini dirancang berbasis web interaktif mandiri (single-file HTML5, CSS3, JavaScript) agar mudah diakses melalui laptop, tablet, maupun ponsel pintar tanpa memerlukan koneksi internet eksternal.
+    </p>
+  </div>
+</div>
+
+<script>
+// ==================== STATE PENYIMPANAN PROGRESS ====================
+const appState = {
+  studentName: '',
+  studentClass: '',
+  currentChapter: 0,
+  completedChapters: new Set(),
+  pgAnswers: {},
+  pgGraded: false,
+  pgCorrect: 0,
+  matchAnswers: {},
+  matchGraded: false,
+  matchCorrect: 0,
+  essayAnswers: {},
+  selfRatings: {},
+  reflectionSaved: false
+};
+
+// ==================== DATA MATERI 8 BAB ====================
+const chaptersData = [
+  {
+    id: 1,
+    title: "Bab 1: Ruang Sampel, Titik Sampel & Kaidah Pencacahan",
+    badge: "Dasar Peluang",
+    pengertian: "<strong>Percobaan acak</strong> adalah suatu kegiatan yang memberikan beberapa kemungkinan hasil yang tidak dapat dipastikan sebelumnya. Himpunan dari semua hasil yang mungkin terjadi pada suatu percobaan disebut <strong>Ruang Sampel (S)</strong>, sedangkan setiap anggota di dalam ruang sampel disebut <strong>Titik Sampel</strong>.",
+    rumus: [
+      "Banyaknya anggota ruang sampel dilambangkan dengan <strong>n(S)</strong>.",
+      "<strong>Aturan Perkalian:</strong> Jika kejadian pertama terjadi dalam <em>k<sub>1</sub></em> cara dan kejadian kedua dalam <em>k<sub>2</sub></em> cara, maka keduanya terjadi bersama dalam <strong>k<sub>1</sub> &times; k<sub>2</sub></strong> cara.",
+      "<strong>Aturan Penjumlahan:</strong> Jika dua kejadian tidak dapat dilakukan bersamaan, total caranya adalah <strong>k<sub>1</sub> + k<sub>2</sub></strong>."
+    ],
+    penjelasan: "Untuk menentukan n(S) pada pelemparan beberapa benda sekaligus, gunakan prinsip perkalian. Misalnya: 1 koin memiliki 2 sisi (A, G), 1 dadu memiliki 6 mata (1, 2, 3, 4, 5, 6), dan 1 set kartu bridge tanpa joker memiliki 52 kartu.",
+    interactiveType: "ruang_sampel",
+    contohSoal: "Dua buah koin dan sebuah dadu dilemparkan bersama-sama satu kali. Tentukan banyaknya anggota ruang sampel n(S) dan tuliskan titik sampel untuk kejadian munculnya 2 angka dan mata dadu genap!",
+    langkah: [
+      "<strong>Langkah 1:</strong> Tentukan banyaknya hasil masing-masing benda. Satu koin memiliki 2 sisi (A, G), sehingga 2 koin memiliki 2 &times; 2 = 4 kemungkinan: {(A,A), (A,G), (G,A), (G,G)}.",
+      "<strong>Langkah 2:</strong> Satu dadu bersisi enam memiliki 6 kemungkinan mata dadu: {1, 2, 3, 4, 5, 6}.",
+      "<strong>Langkah 3:</strong> Gunakan aturan perkalian untuk menghitung total titik sampel: n(S) = 2 &times; 2 &times; 6 = <strong>24 titik sampel</strong>.",
+      "<strong>Langkah 4:</strong> Titik sampel kejadian muncul 2 angka (AA) dan mata dadu genap (2, 4, 6) adalah: <strong>{(A,A,2), (A,A,4), (A,A,6)}</strong> (ada 3 titik sampel)."
+    ]
+  },
+  {
+    id: 2,
+    title: "Bab 2: Peluang Suatu Kejadian & Komplemen",
+    badge: "Peluang Tunggal",
+    pengertian: "<strong>Peluang suatu kejadian A</strong> adalah perbandingan antara banyaknya titik sampel kejadian A dengan banyaknya seluruh titik sampel pada ruang sampel S. Sementara itu, <strong>komplemen kejadian A (ditulis A<sup>c</sup> atau A')</strong> adalah kejadian bukan A.",
+    rumus: [
+      "Peluang Kejadian A: <span class='formula-math'>P(A) = n(A) / n(S)</span>",
+      "Kisaran Nilai Peluang: <span class='formula-math'>0 &le; P(A) &le; 1</span>",
+      "Peluang Komplemen: <span class='formula-math'>P(A<sup>c</sup>) = 1 &minus; P(A)</span>"
+    ],
+    penjelasan: "Jika P(A) = 0, maka A disebut kejadian mustahil (tidak mungkin terjadi). Jika P(A) = 1, maka A disebut kejadian pasti. Sering kali menghitung peluang suatu kejadian lebih mudah melalui komplemennya, terutama pada soal yang memuat kata <em>'paling sedikit satu'</em>.",
+    interactiveType: "komplemen",
+    contohSoal: "Dua buah dadu bermata enam dilemparkan bersama-sama satu kali. Tentukan peluang munculnya mata dadu berjumlah <strong>bukan 9</strong>!",
+    langkah: [
+      "<strong>Langkah 1:</strong> Tentukan n(S) untuk pelemparan dua dadu: n(S) = 6 &times; 6 = <strong>36</strong>.",
+      "<strong>Langkah 2:</strong> Misalkan A adalah kejadian muncul mata dadu berjumlah 9. Pasangan yang jumlahnya 9 adalah: A = {(3,6), (4,5), (5,4), (6,3)}, sehingga n(A) = <strong>4</strong>.",
+      "<strong>Langkah 3:</strong> Hitung peluang kejadian A: P(A) = n(A)/n(S) = 4/36 = <strong>1/9</strong>.",
+      "<strong>Langkah 4:</strong> Kejadian muncul jumlah bukan 9 adalah komplemen dari A (A<sup>c</sup>), sehingga: P(A<sup>c</sup>) = 1 &minus; P(A) = 1 &minus; 1/9 = <strong>8/9</strong>."
+    ]
+  },
+  {
+    id: 3,
+    title: "Bab 3: Frekuensi Harapan",
+    badge: "Ekspektasi Percobaan",
+    pengertian: "<strong>Frekuensi Harapan</strong> suatu kejadian A adalah banyaknya kemunculan kejadian A yang diharapkan terjadi apabila suatu percobaan dilakukan secara berulang sebanyak <em>n</em> kali.",
+    rumus: [
+      "Rumus Frekuensi Harapan: <span class='formula-math'>F<sub>h</sub>(A) = n &times; P(A)</span>",
+      "Keterangan: <em>n</em> = banyaknya percobaan yang dilakukan, <em>P(A)</em> = peluang kejadian A."
+    ],
+    penjelasan: "Frekuensi harapan merupakan nilai taksiran teoretis. Misalnya jika peluang lulus tes adalah 0,8 dan terdapat 200 peserta, maka frekuensi harapan peserta yang lulus adalah 200 &times; 0,8 = 160 orang.",
+    interactiveType: "frekuensi_harapan",
+    contohSoal: "Tiga buah uang logam dilemparkan bersama-sama sebanyak <strong>120 kali</strong>. Tentukan frekuensi harapan munculnya <strong>paling sedikit 2 gambar</strong>!",
+    langkah: [
+      "<strong>Langkah 1:</strong> Tentukan ruang sampel 3 koin: S = {AAA, AAG, AGA, GAA, AGG, GAG, GGA, GGG}, maka n(S) = <strong>8</strong>.",
+      "<strong>Langkah 2:</strong> Tentukan kejadian A = muncul paling sedikit 2 gambar (berarti 2 gambar atau 3 gambar): A = {AGG, GAG, GGA, GGG}, sehingga n(A) = <strong>4</strong>.",
+      "<strong>Langkah 3:</strong> Hitung peluang kejadian A: P(A) = 4/8 = <strong>1/2</strong>.",
+      "<strong>Langkah 4:</strong> Hitung frekuensi harapan untuk n = 120 kali percobaan: F<sub>h</sub>(A) = 120 &times; (1/2) = <strong>60 kali</strong>."
+    ]
+  },
+  {
+    id: 4,
+    title: "Bab 4: Notasi Faktorial & Permutasi",
+    badge: "Urutan Diperhatikan",
+    pengertian: "<strong>Faktorial (n!)</strong> adalah hasil perkalian semua bilangan asli dari 1 sampai n. <strong>Permutasi</strong> adalah susunan objek-objek dari sekumpulan objek dengan <strong>memperhatikan urutan</strong> (AB &ne; BA).",
+    rumus: [
+      "Faktorial: <span class='formula-math'>n! = n &times; (n &minus; 1) &times; (n &minus; 2) &times; ... &times; 2 &times; 1</span> (dengan 0! = 1)",
+      "Permutasi r unsur dari n unsur berbeda: <span class='formula-math'>P(n, r) = n! / (n &minus; r)!</span>",
+      "Permutasi dengan unsur yang sama: <span class='formula-math'>P = n! / (k<sub>1</sub>! &times; k<sub>2</sub>! &times; ... &times; k<sub>m</sub>!)</span>",
+      "Permutasi Siklis (melingkar): <span class='formula-math'>P<sub>siklis</sub> = (n &minus; 1)!</span>"
+    ],
+    penjelasan: "Gunakan permutasi apabila posisi atau jabatan berbeda menghasilkan makna yang berbeda, seperti pemilihan Ketua, Sekretaris, dan Bendahara, penyusunan angka/bilangan, atau pengaturan tempat duduk melingkar.",
+    interactiveType: "permutasi_mini",
+    contohSoal: "Dari 8 calon pengurus OSIS akan dipilih 3 orang untuk menempati posisi <strong>Ketua, Sekretaris, dan Bendahara</strong>. Berapa banyak susunan pengurus berbeda yang dapat dibentuk?",
+    langkah: [
+      "<strong>Langkah 1:</strong> Identifikasi apakah urutan diperhatikan. Karena jabatan Ketua, Sekretaris, dan Bendahara memiliki posisi berbeda, maka <strong>urutan diperhatikan (Permutasi)</strong>.",
+      "<strong>Langkah 2:</strong> Diketahui total calon n = 8 dan posisi yang dipilih r = 3.",
+      "<strong>Langkah 3:</strong> Substitusi ke rumus P(8, 3) = 8! / (8 &minus; 3)! = 8! / 5!.",
+      "<strong>Langkah 4:</strong> Jabarkan faktorial dan coret 5!: (8 &times; 7 &times; 6 &times; 5!) / 5! = 8 &times; 7 &times; 6 = <strong>336 susunan</strong>."
+    ]
+  },
+  {
+    id: 5,
+    title: "Bab 5: Kombinasi & Aplikasinya pada Peluang",
+    badge: "Urutan Diabaikan",
+    pengertian: "<strong>Kombinasi</strong> adalah pemilihan sejumlah objek dari sekumpulan objek yang tersedia <strong>tanpa memperhatikan urutan</strong> (AB dianggap sama dengan BA).",
+    rumus: [
+      "Kombinasi r unsur dari n unsur: <span class='formula-math'>C(n, r) = n! / [r! &times; (n &minus; r)!]</span>",
+      "Sifat simetri kombinasi: <span class='formula-math'>C(n, r) = C(n, n &minus; r)</span>"
+    ],
+    penjelasan: "Gunakan kombinasi untuk kasus pemilihan tim/panitia tanpa jabatan khusus, pengambilan beberapa bola sekaligus dari kotak, berjabat tangan, atau penarikan kartu secara acak.",
+    interactiveType: "kombinasi_mini",
+    contohSoal: "Sebuah kotak berisi <strong>5 bola merah</strong> dan <strong>4 bola putih</strong>. Jika diambil 3 bola sekaligus secara acak, tentukan peluang terambilnya <strong>2 bola merah dan 1 bola putih</strong>!",
+    langkah: [
+      "<strong>Langkah 1:</strong> Hitung total bola = 5 + 4 = 9 bola. Pengambilan 3 bola sekaligus tidak memperhatikan urutan, maka gunakan <strong>Kombinasi</strong>.",
+      "<strong>Langkah 2:</strong> Hitung ruang sampel n(S) = C(9, 3) = 9! / (3! &times; 6!) = (9 &times; 8 &times; 7) / (3 &times; 2 &times; 1) = <strong>84</strong>.",
+      "<strong>Langkah 3:</strong> Hitung banyak cara terambil 2 merah dari 5 merah dan 1 putih dari 4 putih: n(A) = C(5, 2) &times; C(4, 1) = 10 &times; 4 = <strong>40</strong>.",
+      "<strong>Langkah 4:</strong> Hitung peluang P(A) = n(A) / n(S) = 40 / 84 = <strong>10 / 21</strong>."
+    ]
+  },
+  {
+    id: 6,
+    title: "Bab 6: Kejadian Saling Lepas & Tidak Saling Lepas",
+    badge: "Aturan Penjumlahan Peluang",
+    pengertian: "Dua kejadian A dan B disebut <strong>saling lepas</strong> jika keduanya tidak dapat terjadi secara bersamaan (A &cap; B = &empty;). Sebaliknya, jika keduanya memiliki irisan (A &cap; B &ne; &empty;), disebut <strong>tidak saling lepas</strong>.",
+    rumus: [
+      "Kejadian Saling Lepas: <span class='formula-math'>P(A &cup; B) = P(A) + P(B)</span>",
+      "Kejadian Tidak Saling Lepas: <span class='formula-math'>P(A &cup; B) = P(A) + P(B) &minus; P(A &cap; B)</span>"
+    ],
+    penjelasan: "Kata kunci pada soal gabungan kejadian biasanya adalah kata hubung <strong>'ATAU'</strong>. Periksa terlebih dahulu apakah ada anggota yang sama di antara kedua kejadian; jika ada, kurangkan dengan peluang irisannya agar tidak terhitung dua kali.",
+    interactiveType: "majemuk_mini",
+    contohSoal: "Dari satu set kartu bridge (52 kartu) diambil satu kartu secara acak. Tentukan peluang terambilnya kartu <strong>As atau kartu Hati (Heart)</strong>!",
+    langkah: [
+      "<strong>Langkah 1:</strong> Diketahui n(S) = 52. Misalkan A = kejadian terambil kartu As, maka n(A) = 4 sehingga P(A) = 4/52.",
+      "<strong>Langkah 2:</strong> Misalkan B = kejadian terambil kartu Hati, maka n(B) = 13 sehingga P(B) = 13/52.",
+      "<strong>Langkah 3:</strong> Periksa irisan (A &cap; B): Terdapat 1 kartu yang sekaligus As dan Hati (As Hati), sehingga P(A &cap; B) = 1/52 (Tidak Saling Lepas).",
+      "<strong>Langkah 4:</strong> Hitung P(A &cup; B) = P(A) + P(B) &minus; P(A &cap; B) = 4/52 + 13/52 &minus; 1/52 = 16/52 = <strong>4/13</strong>."
+    ]
+  },
+  {
+    id: 7,
+    title: "Bab 7: Peluang Kejadian Saling Bebas",
+    badge: "Aturan Perkalian Peluang",
+    pengertian: "Dua kejadian A dan B dikatakan <strong>saling bebas</strong> apabila kemunculan kejadian A <strong>tidak memengaruhi</strong> peluang munculnya kejadian B, dan sebaliknya.",
+    rumus: [
+      "Kejadian Saling Bebas: <span class='formula-math'>P(A &cap; B) = P(A) &times; P(B)</span>"
+    ],
+    penjelasan: "Contoh kejadian saling bebas adalah pelemparan dadu dan koin bersamaan, dua kali pengambilan bola <strong>dengan pengembalian</strong>, atau peluang kelulusan dua siswa yang berbeda.",
+    interactiveType: "bebas_mini",
+    contohSoal: "Peluang Andi lulus ujian matematika adalah <strong>0,8</strong>, sedangkan peluang Budi lulus ujian adalah <strong>0,75</strong>. Tentukan peluang <strong>Andi lulus dan Budi tidak lulus</strong>!",
+    langkah: [
+      "<strong>Langkah 1:</strong> Misalkan A = Andi lulus, maka P(A) = 0,8.",
+      "<strong>Langkah 2:</strong> Misalkan B = Budi lulus, maka P(B) = 0,75. Peluang Budi tidak lulus adalah P(B<sup>c</sup>) = 1 &minus; 0,75 = <strong>0,25</strong>.",
+      "<strong>Langkah 3:</strong> Karena kelulusan Andi dan Budi tidak saling memengaruhi, keduanya adalah kejadian <strong>saling bebas</strong>.",
+      "<strong>Langkah 4:</strong> P(A &cap; B<sup>c</sup>) = P(A) &times; P(B<sup>c</sup>) = 0,8 &times; 0,25 = <strong>0,20</strong> (atau 1/5)."
+    ]
+  },
+  {
+    id: 8,
+    title: "Bab 8: Peluang Kejadian Bersyarat",
+    badge: "Kejadian Bergantung",
+    pengertian: "<strong>Peluang kejadian bersyarat</strong> adalah peluang terjadinya kejadian A dengan syarat kejadian B telah terjadi lebih dahulu. Kemunculan B mengubah ruang sampel bagi kejadian A.",
+    rumus: [
+      "Peluang A dengan syarat B: <span class='formula-math'>P(A | B) = P(A &cap; B) / P(B)</span> , dengan P(B) &ne; 0",
+      "Aturan Perkalian Umum: <span class='formula-math'>P(A &cap; B) = P(B) &times; P(A | B)</span>"
+    ],
+    penjelasan: "Contoh klasik kejadian bersyarat adalah pengambilan dua bola secara berurutan <strong>tanpa pengembalian</strong>. Jumlah bola pada pengambilan kedua berkurang 1 dibanding pengambilan pertama.",
+    interactiveType: "bersyarat_mini",
+    contohSoal: "Dalam sebuah kotak terdapat <strong>6 bola merah</strong> dan <strong>4 bola biru</strong>. Diambil 2 bola satu per satu <strong>tanpa pengembalian</strong>. Tentukan peluang terambilnya bola pertama merah dan bola kedua juga merah!",
+    langkah: [
+      "<strong>Langkah 1:</strong> Total bola mula-mula = 6 + 4 = 10 bola.",
+      "<strong>Langkah 2:</strong> Misalkan M<sub>1</sub> = terambil bola merah pada pengambilan pertama. Peluangnya P(M<sub>1</sub>) = 6/10 = <strong>3/5</strong>.",
+      "<strong>Langkah 3:</strong> Karena tanpa pengembalian, sisa bola di kotak tinggal 9 bola dengan 5 bola merah. Peluang bola kedua merah dengan syarat pertama merah adalah P(M<sub>2</sub> | M<sub>1</sub>) = <strong>5/9</strong>.",
+      "<strong>Langkah 4:</strong> Kalikan kedua peluang: P(M<sub>1</sub> &cap; M<sub>2</sub>) = (3/5) &times; (5/9) = 15/45 = <strong>1/3</strong>."
+    ]
+  }
+];
+
+// ==================== DATA LATIHAN SOAL ====================
+const pgQuestions = [
+  {
+    q: "1. Tiga buah uang logam dilemparkan bersama-sama satu kali. Banyaknya titik sampel untuk kejadian munculnya tepat dua sisi gambar adalah...",
+    options: ["2", "3", "4", "6", "8"],
+    answer: 1,
+    pembahasan: "Ruang sampel 3 koin berjumlah 8. Kejadian muncul tepat 2 gambar adalah {AGG, GAG, GGA}, sehingga terdapat 3 titik sampel (B)."
+  },
+  {
+    q: "2. Dua buah dadu bermata enam dilemparkan bersama-sama satu kali. Peluang munculnya mata dadu berjumlah 8 adalah...",
+    options: ["4/36", "5/36", "6/36", "7/36", "8/36"],
+    answer: 1,
+    pembahasan: "n(S) = 36. Pasangan mata dadu berjumlah 8 adalah {(2,6), (3,5), (4,4), (5,3), (6,2)} ada 5 titik sampel. Jadi P(A) = 5/36 (B)."
+  },
+  {
+    q: "3. Sebuah dadu dilemparkan sebanyak 180 kali. Frekuensi harapan munculnya mata dadu faktor dari 6 adalah...",
+    options: ["60 kali", "90 kali", "100 kali", "120 kali", "150 kali"],
+    answer: 3,
+    pembahasan: "Faktor dari 6 pada dadu adalah {1, 2, 3, 6} (4 titik sampel). P(A) = 4/6 = 2/3. Fh = 180 × (2/3) = 120 kali (D)."
+  },
+  {
+    q: "4. Nilai dari 7! / (5! × 2!) adalah...",
+    options: ["14", "21", "35", "42", "56"],
+    answer: 1,
+    pembahasan: "7! / (5! × 2!) = (7 × 6 × 5!) / (5! × 2 × 1) = 42 / 2 = 21 (B)."
+  },
+  {
+    q: "5. Banyaknya susunan kata berbeda yang dapat dibentuk dari kata 'MATEMATIKA' adalah...",
+    options: ["151.200", "302.400", "75.600", "604.800", "1.814.400"],
+    answer: 0,
+    pembahasan: "Total huruf n = 10, huruf sama: M=2, A=3, T=2. P = 10! / (2! × 3! × 2!) = 3.628.800 / 24 = 151.200 (A)."
+  },
+  {
+    q: "6. Enam orang pengurus rapat duduk mengelilingi sebuah meja bundar. Banyaknya cara mereka duduk jika ketua dan sekretaris harus selalu berdampingan adalah...",
+    options: ["24", "48", "60", "120", "720"],
+    answer: 1,
+    pembahasan: "Ketua & sekretaris dianggap 1 kesatuan sehingga ada 5 unsur melingkar: (5 − 1)! = 4! = 24. Posisi ketua & sekretaris dapat bertukar 2! = 2 cara. Total = 24 × 2 = 48 cara (B)."
+  },
+  {
+    q: "7. Dari 10 pemain bulu tangkis putra akan dipilih 2 orang untuk membentuk pasangan ganda putra. Banyaknya pasangan berbeda yang dapat dibentuk adalah...",
+    options: ["20", "45", "50", "90", "100"],
+    answer: 1,
+    pembahasan: "Pemilihan pasangan tidak memperhatikan urutan, gunakan kombinasi C(10, 2) = (10 × 9) / 2 = 45 (B)."
+  },
+  {
+    q: "8. Sebuah kantong berisi 4 kelereng merah dan 5 kelereng putih. Jika diambil 2 kelereng sekaligus secara acak, peluang terambil keduanya berwarna merah adalah...",
+    options: ["1/6", "2/9", "4/9", "5/18", "1/3"],
+    answer: 0,
+    pembahasan: "n(S) = C(9, 2) = 36. n(A) = C(4, 2) = 6. Maka P(A) = 6/36 = 1/6 (A)."
+  },
+  {
+    q: "9. Sebuah dadu dilempar sekali. Peluang munculnya mata dadu bilangan prima atau mata dadu genap adalah...",
+    options: ["1/6", "2/6", "4/6", "5/6", "1"],
+    answer: 3,
+    pembahasan: "Prima A = {2, 3, 5} (3/6), Genap B = {2, 4, 6} (3/6), Irisan A∩B = {2} (1/6). P(A∪B) = 3/6 + 3/6 − 1/6 = 5/6 (D)."
+  },
+  {
+    q: "10. Kotak A berisi 3 bola merah dan 2 bola kuning. Kotak B berisi 4 bola merah dan 1 bola kuning. Dari masing-masing kotak diambil 1 bola secara acak. Peluang terambilnya bola merah dari kotak A dan bola kuning dari kotak B adalah...",
+    options: ["3/25", "4/25", "6/25", "8/25", "12/25"],
+    answer: 0,
+    pembahasan: "Kejadian saling bebas: P(Merah A) = 3/5, P(Kuning B) = 1/5. P(A∩B) = (3/5) × (1/5) = 3/25 (A)."
+  }
+];
+
+const matchingQuestions = [
+  {
+    id: "m1",
+    left: "Nilai dari 0! + 3!",
+    correct: "7"
+  },
+  {
+    id: "m2",
+    left: "Banyaknya titik sampel pelemparan 1 koin dan 1 dadu",
+    correct: "12"
+  },
+  {
+    id: "m3",
+    left: "Rumus peluang dua kejadian saling lepas A dan B",
+    correct: "P(A) + P(B)"
+  },
+  {
+    id: "m4",
+    left: "Banyak cara 5 orang duduk melingkar (permutasi siklis)",
+    correct: "24"
+  },
+  {
+    id: "m5",
+    left: "Peluang komplemen jika diketahui P(A) = 0,35",
+    correct: "0,65"
+  }
+];
+
+const matchingOptionsPool = ["0,65", "7", "12", "24", "P(A) + P(B)"];
+
+const essayQuestions = [
+  {
+    id: "e1",
+    q: "1. Dari angka-angka 1, 2, 3, 4, 5, dan 6 akan disusun bilangan ratusan yang terdiri atas 3 angka berbeda. Tentukan banyaknya bilangan genap yang dapat dibentuk!",
+    pembahasan: "<strong>Pembahasan:</strong><br>• Bilangan ratusan terdiri dari 3 tempat: [Ratusan] [Puluhan] [Satuan].<br>• Syarat bilangan genap: angka satuan harus genap dari {2, 4, 6} &rarr; ada <strong>3 pilihan</strong>.<br>• Karena angka harus berbeda, sisa angka untuk posisi ratusan adalah 6 &minus; 1 = <strong>5 pilihan</strong>.<br>• Sisa angka untuk posisi puluhan adalah 5 &minus; 1 = <strong>4 pilihan</strong>.<br>• Total bilangan genap = 5 &times; 4 &times; 3 = <strong>60 bilangan</strong>."
+  },
+  {
+    id: "e2",
+    q: "2. Dalam sebuah keranjang terdapat 7 apel segar dan 3 apel busuk. Jika diambil 3 apel sekaligus secara acak, tentukan peluang terambilnya 2 apel segar dan 1 apel busuk!",
+    pembahasan: "<strong>Pembahasan:</strong><br>• Total apel = 7 + 3 = 10 apel.<br>• Banyak cara mengambil 3 apel dari 10 apel: n(S) = C(10, 3) = (10 &times; 9 &times; 8) / (3 &times; 2 &times; 1) = <strong>120</strong>.<br>• Banyak cara mengambil 2 segar dari 7 dan 1 busuk dari 3: n(A) = C(7, 2) &times; C(3, 1) = 21 &times; 3 = <strong>63</strong>.<br>• Peluang P(A) = 63 / 120 = <strong>21 / 40</strong> (atau 0,525)."
+  },
+  {
+    id: "e3",
+    q: "3. Sebuah kotak berisi 5 bola hijau dan 3 bola biru. Diambil dua bola satu per satu tanpa pengembalian. Tentukan peluang terambilnya bola pertama hijau dan bola kedua biru!",
+    pembahasan: "<strong>Pembahasan:</strong><br>• Total bola awal = 5 + 3 = 8 bola.<br>• Peluang bola pertama hijau: P(H<sub>1</sub>) = <strong>5/8</strong>.<br>• Karena tanpa pengembalian, sisa bola = 7 bola (4 hijau, 3 biru).<br>• Peluang bola kedua biru dengan syarat pertama hijau: P(B<sub>2</sub> | H<sub>1</sub>) = <strong>3/7</strong>.<br>• Peluang gabungan: P(H<sub>1</sub> &cap; B<sub>2</sub>) = (5/8) &times; (3/7) = <strong>15/56</strong>."
+  }
+];
+
+const reflectionTopics = [
+  "Bab 1: Ruang Sampel, Titik Sampel & Kaidah Pencacahan",
+  "Bab 2: Peluang Suatu Kejadian & Komplemen",
+  "Bab 3: Frekuensi Harapan",
+  "Bab 4: Notasi Faktorial & Permutasi",
+  "Bab 5: Kombinasi & Peluang",
+  "Bab 6: Kejadian Saling Lepas & Tidak Saling Lepas",
+  "Bab 7: Kejadian Saling Bebas",
+  "Bab 8: Kejadian Bersyarat"
+];
+
+// ==================== NAVIGASI HALAMAN ====================
+function navigateTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + pageId);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.page === pageId);
+  });
+
+  if (pageId === 'hasil') updateResultPage();
+  if (pageId === 'home') updateHomeProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startLearning() {
+  syncStudentInfo();
+  navigateTo('tujuan');
+}
+
+function syncStudentInfo() {
+  const nameVal = document.getElementById('inputNama').value.trim();
+  const classVal = document.getElementById('inputKelas').value.trim();
+  appState.studentName = nameVal || 'Siswa Kelas XII';
+  appState.studentClass = classVal || 'XII SMA';
+
+  document.getElementById('displayStudentName').textContent =
+    nameVal ? `${nameVal} (${appState.studentClass})` : 'Siswa Kelas XII';
+}
+
+// ==================== MODAL HANDLERS ====================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function closeModalOnBg(e, id) {
+  if (e.target.id === id) closeModal(id);
+}
+
+// ==================== RENDER PETA KONSEP HOME ====================
+function renderHomeOverview() {
+  const grid = document.getElementById('chapterOverviewGrid');
+  grid.innerHTML = chaptersData.map((ch, idx) => {
+    const isDone = appState.completedChapters.has(idx);
+    return `
+      <div class="info-card" onclick="openChapter(${idx})" style="padding:1.1rem; display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+        <div>
+          <span style="font-size:0.75rem; font-weight:700; color:var(--pastel-lavender-dark);">${ch.badge}</span>
+          <h4 style="font-size:0.98rem;">${ch.title}</h4>
+        </div>
+        <span style="font-size:1.2rem;">${isDone ? '✅' : '➡️'}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function openChapter(idx) {
+  appState.currentChapter = idx;
+  navigateTo('materi');
+  renderChapter();
+}
+
+// ==================== RENDER HALAMAN MATERI (8 BAB) ====================
+let revealedStepCount = 1;
+
+function renderChapter() {
+  const idx = appState.currentChapter;
+  const ch = chaptersData[idx];
+  revealedStepCount = 1;
+
+  document.getElementById('materiCounterBadge').textContent = `Bab ${idx + 1} dari ${chaptersData.length}`;
+
+  // Render Tabs
+  const tabsHtml = chaptersData.map((c, i) => {
+    const activeCls = i === idx ? 'active' : '';
+    const doneCls = appState.completedChapters.has(i) ? 'done' : '';
+    return `<button class="chap-pill ${activeCls} ${doneCls}" onclick="selectChapter(${i})">Bab ${i + 1}${appState.completedChapters.has(i) ? ' ✓' : ''}</button>`;
+  }).join('');
+  document.getElementById('chapterTabs').innerHTML = tabsHtml;
+
+  // Render Interactive Illustration Widget per Chapter
+  const interactiveHtml = getChapterInteractiveHtml(ch.interactiveType);
+
+  // Render Chapter Body
+  const area = document.getElementById('chapterContentArea');
+  area.innerHTML = `
+    <div class="card">
+      <span class="badge-pill">${ch.badge}</span>
+      <h2>${ch.title}</h2>
+
+      <div style="margin-top:1rem;">
+        <h4>📖 Pengertian Konsep</h4>
+        <p style="margin-top:0.35rem;">${ch.pengertian}</p>
+      </div>
+
+      <div class="formula-box">
+        <h4>📐 Rumus & Aturan Penting</h4>
+        <ul style="padding-left:1.25rem; margin-top:0.5rem; display:flex; flex-direction:column; gap:0.45rem;">
+          ${ch.rumus.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div>
+        <h4>💡 Penjelasan Tambahan</h4>
+        <p style="margin-top:0.35rem; color:var(--text-muted);">${ch.penjelasan}</p>
+      </div>
+
+      ${interactiveHtml}
+
+      <div class="example-box">
+        <h4>📝 Contoh Soal & Pembahasan Bertahap</h4>
+        <p style="margin-top:0.45rem; font-weight:600;">${ch.contohSoal}</p>
+        <div id="stepListContainer">
+          <div class="step-item">${ch.langkah[0]}</div>
+        </div>
+        <div style="margin-top:0.85rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" id="btnNextStep" onclick="showNextStep()">➕ Tampilkan Langkah Berikutnya (1/${ch.langkah.length})</button>
+          <button class="btn btn-sm btn-secondary" onclick="showAllSteps()">👁️ Tampilkan Semua Langkah</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('btnPrevChap').disabled = idx === 0;
+  document.getElementById('btnNextChap').textContent = idx === chaptersData.length - 1 ? 'Lanjut ke Simulasi ➡️' : 'Bab Selanjutnya ➡️';
+}
+
+function getChapterInteractiveHtml(type) {
+  switch (type) {
+    case 'ruang_sampel':
+      return `
+        <div class="interactive-widget">
+          <h4>🎛️ Ilustrasi Interaktif: Hitung Cepat n(S) Percobaan Gabungan</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.6rem;">Pilih jumlah koin dan dadu untuk melihat hasil aturan perkalian n(S):</p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+            <label>Koin: <select id="miniKoin" onchange="calcMiniRS()"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
+            <label>Dadu: <select id="miniDadu" onchange="calcMiniRS()"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></label>
+            <span id="miniRSOut" style="font-weight:800; color:var(--pastel-lavender-dark);">n(S) = 2¹ × 6¹ = 12 titik sampel</span>
+          </div>
+        </div>`;
+    case 'komplemen':
+      return `
+        <div class="interactive-widget">
+          <h4>🎛️ Ilustrasi Interaktif: Peluang vs Komplemen</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.6rem;">Geser nilai peluang P(A) untuk melihat perubahan otomatis P(A<sup>c</sup>) = 1 &minus; P(A):</p>
+          <input type="range" id="miniCompSlider" min="0" max="100" value="30" oninput="updateMiniComp()" style="width:100%; max-width:320px;">
+          <div id="miniCompOut" style="font-weight:700; margin-top:0.4rem;">P(A) = 0,30 &nbsp;|&nbsp; P(A<sup>c</sup>) = 0,70 (Total = 1,00)</div>
+        </div>`;
+    case 'frekuensi_harapan':
+      return `
+        <div class="interactive-widget">
+          <h4>🎛️ Ilustrasi Interaktif: Simulator Frekuensi Harapan</h4>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+            <label>Banyak Percobaan (n): <input type="number" id="miniFhN" value="60" min="1" max="1000" style="width:90px;" oninput="updateMiniFh()"></label>
+            <label>Peluang P(A): <select id="miniFhP" onchange="updateMiniFh()"><option value="0.5">1/2 (0,5)</option><option value="0.25">1/4 (0,25)</option><option value="0.1667">1/6 (0,167)</option></select></label>
+            <span id="miniFhOut" style="font-weight:800; color:var(--pastel-mint-dark);">Fh(A) = 30 kali</span>
+          </div>
+        </div>`;
+    case 'permutasi_mini':
+      return `
+        <div class="interactive-widget">
+          <h4>🎛️ Ilustrasi Interaktif: Susunan Kata 3 Huruf (A, B, C)</h4>
+          <p style="font-size:0.88rem;">Karena urutan diperhatikan, susunan <strong>ABC &ne; ACB &ne; BAC &ne; BCA &ne; CAB &ne; CBA</strong> menghasilkan <strong>3! = 6</strong> susunan berbeda.</p>
+        </div>`;
+    case 'kombinasi_mini':
+      return `
+        <div class="interactive-widget">
+          <h4>🎛️ Ilustrasi Interaktif: Tim 2 Orang dari (A, B, C)</h4>
+          <p style="font-size:0.88rem;">Karena urutan diabaikan, tim <strong>{A, B} = {B, A}</strong>. Maka hanya terbentuk <strong>C(3, 2) = 3</strong> tim berbeda: {A,B}, {A,C}, dan {B,C}.</p>
+        </div>`;
+    case 'majemuk_mini':
+      return `
+        <div class="interactive-widget">
+          <h4>🎛️ Ilustrasi Interaktif: Cek Irisan Kejadian</h4>
+          <p style="font-size:0.88rem;">• Kejadian <strong>Saling Lepas</strong> (contoh: muncul angka 2 atau 5 pada 1 dadu): tidak ada irisan &rarr; langsung jumlahkan.<br>• Kejadian <strong>Tidak Saling Lepas</strong> (contoh: angka genap atau prima pada 1 dadu): beririsan di angka 2 &rarr; kurangi irisannya.</p>
+        </div>`;
+    case 'bebas_mini':
+      return `
+        <div class="interactive-widget">
+          <h4>🎛️ Ilustrasi Interaktif: Pengambilan Dengan Pengembalian</h4>
+          <p style="font-size:0.88rem;">Jika bola pertama dikembalikan ke kotak sebelum pengambilan kedua, jumlah bola tetap sama sehingga P(B) tidak berubah &rarr; <strong>Saling Bebas</strong>.</p>
+        </div>`;
+    case 'bersyarat_mini':
+      return `
+        <div class="interactive-widget">
+          <h4>🎛️ Ilustrasi Interaktif: Pengambilan Tanpa Pengembalian</h4>
+          <p style="font-size:0.88rem;">Jika bola pertama <strong>tidak dikembalikan</strong>, total bola berkurang 1 pada pengambilan kedua. Inilah inti dari <strong>Peluang Bersyarat P(B|A)</strong>.</p>
+        </div>`;
+    default:
+      return '';
+  }
+}
+
+function calcMiniRS() {
+  const k = parseInt(document.getElementById('miniKoin').value);
+  const d = parseInt(document.getElementById('miniDadu').value);
+  const res = Math.pow(2, k) * Math.pow(6, d);
+  document.getElementById('miniRSOut').textContent = `n(S) = 2^${k} × 6^${d} = ${res} titik sampel`;
+}
+
+function updateMiniComp() {
+  const val = parseInt(document.getElementById('miniCompSlider').value) / 100;
+  const comp = (1 - val).toFixed(2);
+  document.getElementById('miniCompOut').innerHTML = `P(A) = ${val.toFixed(2)} &nbsp;|&nbsp; P(A<sup>c</sup>) = ${comp} (Total = 1,00)`;
+}
+
+function updateMiniFh() {
+  const n = parseFloat(document.getElementById('miniFhN').value) || 0;
+  const p = parseFloat(document.getElementById('miniFhP').value) || 0;
+  document.getElementById('miniFhOut').textContent = `Fh(A) = ${(n * p).toFixed(1)} kali`;
+}
+
+function showNextStep() {
+  const ch = chaptersData[appState.currentChapter];
+  if (revealedStepCount < ch.langkah.length) {
+    revealedStepCount++;
+    const container = document.getElementById('stepListContainer');
+    container.innerHTML = ch.langkah.slice(0, revealedStepCount).map(s => `<div class="step-item">${s}</div>`).join('');
+    const btn = document.getElementById('btnNextStep');
+    btn.textContent = revealedStepCount === ch.langkah.length
+      ? '✅ Semua Langkah Ditampilkan'
+      : `➕ Tampilkan Langkah Berikutnya (${revealedStepCount}/${ch.langkah.length})`;
+  }
+}
+
+function showAllSteps() {
+  const ch = chaptersData[appState.currentChapter];
+  revealedStepCount = ch.langkah.length;
+  document.getElementById('stepListContainer').innerHTML = ch.langkah.map(s => `<div class="step-item">${s}</div>`).join('');
+  document.getElementById('btnNextStep').textContent = '✅ Semua Langkah Ditampilkan';
+}
+
+function selectChapter(idx) {
+  appState.currentChapter = idx;
+  renderChapter();
+}
+
+function changeChapter(delta) {
+  const next = appState.currentChapter + delta;
+  if (next >= 0 && next < chaptersData.length) {
+    appState.currentChapter = next;
+    renderChapter();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (next >= chaptersData.length) {
+    navigateTo('simulasi');
+  }
+}
+
+function markCurrentChapterDone() {
+  appState.completedChapters.add(appState.currentChapter);
+  renderChapter();
+  renderHomeOverview();
+  updateHomeProgress();
+}
+
+// ==================== HALAMAN SIMULASI ====================
+function switchSim(simName, btnEl) {
+  document.querySelectorAll('.sim-panel').forEach(p => p.style.display = 'none');
+  document.getElementById('sim-' + simName).style.display = 'block';
+  btnEl.parentElement.querySelectorAll('.chap-pill').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+}
+
+// Sim 1: Dadu
+let diceHistory = [];
+function rollDiceSim(times) {
+  const count = parseInt(document.getElementById('diceCount').value);
+  let lastRoll = [];
+  for (let i = 0; i < times; i++) {
+    const r1 = Math.floor(Math.random() * 6) + 1;
+    if (count === 1) {
+      lastRoll = [r1];
+      diceHistory.push(r1);
+    } else {
+      const r2 = Math.floor(Math.random() * 6) + 1;
+      lastRoll = [r1, r2];
+      diceHistory.push(r1 + r2);
+    }
+  }
+  const stage = document.getElementById('diceVisualStage');
+  stage.innerHTML = lastRoll.map(v => `<div class="die-visual">${v}</div>`).join('');
+
+  const total = diceHistory.length;
+  const freqMap = {};
+  diceHistory.forEach(x => freqMap[x] = (freqMap[x] || 0) + 1);
+  const summary = Object.keys(freqMap).sort((a,b)=>a-b).map(k =>
+    `Hasil <strong>${k}</strong>: ${freqMap[k]}x (Peluang empiris = ${(freqMap[k]/total).toFixed(2)})`
+  ).join(' &bull; ');
+
+  document.getElementById('diceStatsOutput').innerHTML = `
+    <p><strong>Total Pelemparan:</strong> ${total} kali | <strong>Hasil Terakhir:</strong> ${lastRoll.join(' dan ')}</p>
+    <p style="margin-top:0.4rem; font-size:0.9rem;">${summary}</p>
+  `;
+}
+function resetDiceSim() {
+  diceHistory = [];
+  document.getElementById('diceVisualStage').innerHTML = `<div class="die-visual">?</div>`;
+  document.getElementById('diceStatsOutput').textContent = 'Simulasi dadu telah direset.';
+}
+
+// Sim 2: Koin
+let coinHistory = [];
+function flipCoinSim(times) {
+  const count = parseInt(document.getElementById('coinCount').value);
+  let lastFlip = [];
+  for (let i = 0; i < times; i++) {
+    const flip = [];
+    for (let c = 0; c < count; c++) {
+      flip.push(Math.random() < 0.5 ? 'A' : 'G');
+    }
+    lastFlip = flip;
+    coinHistory.push(flip.join(''));
+  }
+  document.getElementById('coinVisualStage').innerHTML =
+    lastFlip.map(s => `<div class="coin-visual">${s === 'A' ? 'ANGKA' : 'GAMBAR'}</div>`).join('');
+
+  const total = coinHistory.length;
+  const freqMap = {};
+  coinHistory.forEach(x => freqMap[x] = (freqMap[x] || 0) + 1);
+  const summary = Object.keys(freqMap).sort().map(k =>
+    `<strong>${k}</strong>: ${freqMap[k]}x (${(freqMap[k]/total).toFixed(2)})`
+  ).join(' &bull; ');
+
+  document.getElementById('coinStatsOutput').innerHTML = `
+    <p><strong>Total Pelemparan:</strong> ${total} kali | <strong>Hasil Terakhir:</strong> ${lastFlip.join('-')}</p>
+    <p style="margin-top:0.4rem; font-size:0.9rem;">${summary}</p>
+  `;
+}
+function resetCoinSim() {
+  coinHistory = [];
+  document.getElementById('coinVisualStage').innerHTML = `<div class="coin-visual">A / G</div>`;
+  document.getElementById('coinStatsOutput').textContent = 'Simulasi koin telah direset.';
+}
+
+// Sim 3: Bola
+let currentBalls = [];
+function renderBallBox() {
+  const r = parseInt(document.getElementById('ballRed').value) || 0;
+  const b = parseInt(document.getElementById('ballBlue').value) || 0;
+  const g = parseInt(document.getElementById('ballGreen').value) || 0;
+  currentBalls = [];
+  for (let i = 1; i <= r; i++) currentBalls.push({ color: 'red', label: 'M' + i, name: 'Merah' });
+  for (let i = 1; i <= b; i++) currentBalls.push({ color: 'blue', label: 'B' + i, name: 'Biru' });
+  for (let i = 1; i <= g; i++) currentBalls.push({ color: 'green', label: 'H' + i, name: 'Hijau' });
+  paintBallBox();
+}
+function paintBallBox() {
+  const box = document.getElementById('ballBoxVisual');
+  if (currentBalls.length === 0) {
+    box.innerHTML = '<span style="color:var(--text-muted);">Kotak kosong! Klik Isi Ulang Kotak.</span>';
+    return;
+  }
+  box.innerHTML = currentBalls.map(ball => `<div class="ball ${ball.color}">${ball.label}</div>`).join('');
+}
+function drawBallSim() {
+  if (currentBalls.length === 0) {
+    document.getElementById('ballSimOutput').innerHTML = '⚠️ Kotak kosong! Silakan klik <strong>Isi Ulang Kotak</strong>.';
+    return;
+  }
+  const mode = document.getElementById('ballMode').value;
+  const totalBefore = currentBalls.length;
+  const idx = Math.floor(Math.random() * totalBefore);
+  const picked = currentBalls[idx];
+  const sameColorCount = currentBalls.filter(b => b.color === picked.color).length;
+
+  if (mode === 'without') {
+    currentBalls.splice(idx, 1);
+    paintBallBox();
+  }
+
+  document.getElementById('ballSimOutput').innerHTML = `
+    <p>🎉 Terambil bola: <strong>${picked.name} (${picked.label})</strong></p>
+    <p style="font-size:0.9rem; margin-top:0.3rem;">
+      Peluang saat pengambilan: <strong>${sameColorCount}/${totalBefore}</strong> (${(sameColorCount/totalBefore).toFixed(3)}) |
+      Sisa bola di kotak sekarang: <strong>${currentBalls.length} bola</strong>.
+    </p>
+  `;
+}
+function resetBallBox() {
+  renderBallBox();
+  document.getElementById('ballSimOutput').textContent = 'Kotak bola telah diisi ulang sesuai komposisi awal.';
+}
+
+// Sim 4, 5, 6: Faktorial, Permutasi, Kombinasi
+function factorial(n) {
+  if (n <= 1) return 1;
+  let res = 1;
+  for (let i = 2; i <= n; i++) res *= i;
+  return res;
+}
+
+function calcFactorialSim() {
+  const n = parseInt(document.getElementById('factN').value);
+  const out = document.getElementById('factOutput');
+  if (isNaN(n) || n < 0 || n > 15) {
+    out.innerHTML = 'Masukkan bilangan bulat n antara 0 sampai 15.';
+    return;
+  }
+  let steps = [];
+  for (let i = n; i >= 1; i--) steps.push(i);
+  const expansion = n === 0 ? '1 (definisi 0! = 1)' : steps.join(' × ');
+  out.innerHTML = `
+    <div><strong>Hasil ${n}!:</strong></div>
+    <div class="formula-math">${n}! = ${expansion} = ${factorial(n).toLocaleString('id-ID')}</div>
+  `;
+}
+
+function calcPermSim() {
+  const n = parseInt(document.getElementById('permN').value);
+  const r = parseInt(document.getElementById('permR').value);
+  const out = document.getElementById('permOutput');
+  if (isNaN(n) || isNaN(r) || r > n || n < 1 || r < 0 || n > 15) {
+    out.innerHTML = 'Pastikan 0 &le; r &le; n dan n maksimal 15.';
+    return;
+  }
+  const ans = factorial(n) / factorial(n - r);
+  out.innerHTML = `
+    <div><strong>Hasil Permutasi P(${n}, ${r}):</strong></div>
+    <div class="formula-math">P(${n}, ${r}) = ${n}! / (${n} − ${r})! = ${n}! / ${n - r}! = ${ans.toLocaleString('id-ID')}</div>
+  `;
+}
+
+function calcCombSim() {
+  const n = parseInt(document.getElementById('combN').value);
+  const r = parseInt(document.getElementById('combR').value);
+  const out = document.getElementById('combOutput');
+  if (isNaN(n) || isNaN(r) || r > n || n < 1 || r < 0 || n > 15) {
+    out.innerHTML = 'Pastikan 0 &le; r &le; n dan n maksimal 15.';
+    return;
+  }
+  const ans = factorial(n) / (factorial(r) * factorial(n - r));
+  out.innerHTML = `
+    <div><strong>Hasil Kombinasi C(${n}, ${r}):</strong></div>
+    <div class="formula-math">C(${n}, ${r}) = ${n}! / (${r}! × ${n - r}!) = ${ans.toLocaleString('id-ID')}</div>
+  `;
+}
+
+// ==================== HALAMAN LATIHAN ====================
+function renderExercises() {
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  // PG
+  document.getElementById('pgContainer').innerHTML = pgQuestions.map((item, qIdx) => `
+    <div class="quiz-card" id="pg-card-${qIdx}">
+      <p style="font-weight:700;">${item.q}</p>
+      <div>
+        ${item.options.map((opt, oIdx) => `
+          <label class="option-label" id="pg-opt-${qIdx}-${oIdx}">
+            <input type="radio" name="pg_${qIdx}" value="${oIdx}" onchange="selectPgOption(${qIdx}, ${oIdx})">
+            <span><strong>${letters[oIdx]}.</strong> ${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div class="feedback-box" id="pg-fb-${qIdx}">${item.pembahasan}</div>
+    </div>
+  `).join('');
+
+  // Matching
+  document.getElementById('matchingContainer').innerHTML = matchingQuestions.map((m, idx) => `
+    <div class="match-row" id="match-row-${idx}">
+      <div><strong>${idx + 1}.</strong> ${m.left}</div>
+      <div>
+        <select id="match-sel-${idx}" onchange="selectMatchOption(${idx}, this.value)" style="width:100%; padding:0.55rem; border-radius:8px; border:1.5px solid #cbd5e1; font-weight:600;">
+          <option value="">-- Pilih Jawaban --</option>
+          ${matchingOptionsPool.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+        </select>
+        <div class="feedback-box" id="match-fb-${idx}" style="margin-top:0.4rem;"></div>
+      </div>
+    </div>
+  `).join('');
+
+  // Essay
+  document.getElementById('essayContainer').innerHTML = essayQuestions.map((e, idx) => `
+    <div class="quiz-card">
+      <p style="font-weight:700; margin-bottom:0.6rem;">${e.q}</p>
+      <textarea id="essay-ans-${idx}" rows="3" placeholder="Tuliskan langkah pengerjaanmu di sini..." oninput="appState.essayAnswers[${idx}] = this.value"></textarea>
+      <div style="margin-top:0.75rem;">
+        <button class="btn btn-sm btn-sky" onclick="toggleEssaySolution(${idx})">📖 Tampilkan / Sembunyikan Pembahasan</button>
+      </div>
+      <div class="feedback-box ok" id="essay-fb-${idx}">${e.pembahasan}</div>
+    </div>
+  `).join('');
+}
+
+function selectPgOption(qIdx, oIdx) {
+  appState.pgAnswers[qIdx] = oIdx;
+}
+
+function gradePG() {
+  let correct = 0;
+  pgQuestions.forEach((item, qIdx) => {
+    const chosen = appState.pgAnswers[qIdx];
+    const fb = document.getElementById(`pg-fb-${qIdx}`);
+    item.options.forEach((_, oIdx) => {
+      const lbl = document.getElementById(`pg-opt-${qIdx}-${oIdx}`);
+      lbl.classList.remove('correct-opt', 'wrong-opt');
+      if (oIdx === item.answer) lbl.classList.add('correct-opt');
+      else if (chosen === oIdx && chosen !== item.answer) lbl.classList.add('wrong-opt');
+    });
+
+    fb.classList.add('show');
+    if (chosen === item.answer) {
+      correct++;
+      fb.className = 'feedback-box show ok';
+      fb.innerHTML = `✅ <strong>Benar!</strong> ${item.pembahasan}`;
+    } else {
+      fb.className = 'feedback-box show no';
+      fb.innerHTML = `❌ <strong>Kurang tepat.</strong> ${item.pembahasan}`;
+    }
+  });
+
+  appState.pgGraded = true;
+  appState.pgCorrect = correct;
+  const score = correct * 10;
+  document.getElementById('pgScoreBadge').textContent = `Skor PG: ${score} (${correct}/10 Benar)`;
+  updateHomeProgress();
+}
+
+function resetPG() {
+  appState.pgAnswers = {};
+  appState.pgGraded = false;
+  appState.pgCorrect = 0;
+  document.getElementById('pgScoreBadge').textContent = 'Skor PG: Belum diperiksa';
+  pgQuestions.forEach((item, qIdx) => {
+    document.querySelectorAll(`input[name="pg_${qIdx}"]`).forEach(r => r.checked = false);
+    item.options.forEach((_, oIdx) => {
+      document.getElementById(`pg-opt-${qIdx}-${oIdx}`).classList.remove('correct-opt', 'wrong-opt');
+    });
+    const fb = document.getElementById(`pg-fb-${qIdx}`);
+    fb.className = 'feedback-box';
+  });
+}
+
+function selectMatchOption(idx, val) {
+  appState.matchAnswers[idx] = val;
+}
+
+function gradeMatching() {
+  let correct = 0;
+  matchingQuestions.forEach((m, idx) => {
+    const val = document.getElementById(`match-sel-${idx}`).value;
+    const fb = document.getElementById(`match-fb-${idx}`);
+    fb.classList.add('show');
+    if (val === m.correct) {
+      correct++;
+      fb.className = 'feedback-box show ok';
+      fb.textContent = '✅ Pasangan tepat!';
+    } else {
+      fb.className = 'feedback-box show no';
+      fb.textContent = `❌ Jawaban yang tepat adalah: ${m.correct}`;
+    }
+  });
+  appState.matchGraded = true;
+  appState.matchCorrect = correct;
+  const score = correct * 20;
+  document.getElementById('matchScoreBadge').textContent = `Skor Penjodohan: ${score} (${correct}/5 Benar)`;
+  updateHomeProgress();
+}
+
+function resetMatching() {
+  appState.matchAnswers = {};
+  appState.matchGraded = false;
+  appState.matchCorrect = 0;
+  document.getElementById('matchScoreBadge').textContent = 'Skor Penjodohan: Belum diperiksa';
+  matchingQuestions.forEach((_, idx) => {
+    document.getElementById(`match-sel-${idx}`).value = '';
+    document.getElementById(`match-fb-${idx}`).className = 'feedback-box';
+  });
+}
+
+function toggleEssaySolution(idx) {
+  const fb = document.getElementById(`essay-fb-${idx}`);
+  fb.classList.toggle('show');
+}
+
+// ==================== HALAMAN HASIL & PROGRESS ====================
+function computeOverallProgress() {
+  // 8 bab + 1 PG + 1 Matching = 10 unit progress
+  let doneUnits = appState.completedChapters.size;
+  if (appState.pgGraded) doneUnits += 1;
+  if (appState.matchGraded) doneUnits += 1;
+  return Math.round((doneUnits / 10) * 100);
+}
+
+function updateHomeProgress() {
+  const pct = computeOverallProgress();
+  document.getElementById('homeProgressText').textContent = `Progress: ${pct}%`;
+  document.getElementById('homeProgressBar').style.width = pct + '%';
+}
+
+function updateResultPage() {
+  syncStudentInfo();
+  document.getElementById('resultStudentTitle').textContent = `Hasil Belajar — ${appState.studentName}`;
+  document.getElementById('resultStudentClass').textContent = `Kelas: ${appState.studentClass}`;
+
+  const pgScore = appState.pgCorrect * 10;
+  const matchScore = appState.matchCorrect * 20;
+  const totalCorrect = appState.pgCorrect + appState.matchCorrect;
+  const totalWrong = 15 - totalCorrect;
+  const combinedScore = Math.round((totalCorrect / 15) * 100);
+  const progressPct = computeOverallProgress();
+
+  document.getElementById('resPgScore').textContent = pgScore;
+  document.getElementById('resPgDetail').textContent = `${appState.pgCorrect} / 10 Benar`;
+
+  document.getElementById('resMatchScore').textContent = matchScore;
+  document.getElementById('resMatchDetail').textContent = `${appState.matchCorrect} / 5 Benar`;
+
+  document.getElementById('resTotalScore').textContent = combinedScore;
+  document.getElementById('resCorrectWrong').textContent = `Benar: ${totalCorrect} | Salah: ${totalWrong}`;
+
+  document.getElementById('resProgressPct').textContent = `${progressPct}%`;
+  document.getElementById('resChapDetail').textContent = `${appState.completedChapters.size} / 8 Bab Selesai`;
+  document.getElementById('resProgressBar').style.width = `${progressPct}%`;
+
+  let msg = '';
+  if (!appState.pgGraded && !appState.matchGraded) {
+    msg = 'Kamu belum memeriksa jawaban latihan soal. Silakan kerjakan dan periksa latihan pada menu Latihan agar skormu muncul di sini!';
+  } else if (combinedScore >= 85) {
+    msg = `Luar biasa, ${appState.studentName}! Kamu telah menguasai konsep Peluang Kelas XII dengan sangat baik. Pertahankan ketelitianmu dalam membedakan aturan pencacahan dan peluang majemuk!`;
+  } else if (combinedScore >= 70) {
+    msg = `Bagus sekali, ${appState.studentName}! Pemahamanmu sudah melampaui batas ketuntasan. Coba tinjau kembali beberapa soal yang masih keliru untuk meraih skor sempurna.`;
+  } else {
+    msg = `Tetap semangat, ${appState.studentName}! Belajar peluang membutuhkan ketelitian membaca syarat soal (urutan diperhatikan/tidak, dengan/tanpa pengembalian). Coba ulangi simulasi dan materi bab terkait ya!`;
+  }
+  document.getElementById('motivationText').textContent = msg;
+}
+
+// ==================== HALAMAN REFLEKSI ====================
+function renderReflectionChecklist() {
+  const container = document.getElementById('selfCheckList');
+  container.innerHTML = reflectionTopics.map((topic, idx) => `
+    <div class="match-row" style="margin-bottom:0.5rem;">
+      <div>${topic}</div>
+      <div>
+        <select onchange="appState.selfRatings[${idx}] = this.value" style="width:100%; padding:0.45rem; border-radius:8px; border:1.5px solid #cbd5e1;">
+          <option value="">-- Pilih Tingkat Pemahaman --</option>
+          <option value="Sangat Paham">🌟 Sangat Paham & Siap Ujian</option>
+          <option value="Cukup Paham">👍 Cukup Paham</option>
+          <option value="Perlu Latihan">📖 Masih Perlu Latihan Lagi</option>
+        </select>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveReflection() {
+  appState.reflectionSaved = true;
+}
+
+function submitReflection() {
+  const q1 = document.getElementById('refQ1').value.trim();
+  const q2 = document.getElementById('refQ2').value.trim();
+  const q3 = document.getElementById('refQ3').value.trim();
+  const fb = document.getElementById('reflectionFeedback');
+  fb.classList.add('show');
+  if (!q1 && !q2 && !q3) {
+    fb.className = 'feedback-box show no';
+    fb.textContent = 'Silakan isi minimal salah satu pertanyaan refleksi sebelum menyimpan.';
+    return;
+  }
+  fb.className = 'feedback-box show ok';
+  fb.innerHTML = `✅ Terima kasih, <strong>${appState.studentName || 'Siswa'}</strong>! Refleksi pembelajaranmu telah tersimpan selama sesi belajar ini berlangsung.`;
+}
+
+// ==================== INITIALIZATION ====================
+window.addEventListener('DOMContentLoaded', () => {
+  renderHomeOverview();
+  renderChapter();
+  renderBallBox();
+  calcFactorialSim();
+  calcPermSim();
+  calcCombSim();
+  renderExercises();
+  renderReflectionChecklist();
+  updateHomeProgress();
+});
+</script>
+</body>
+</html>
